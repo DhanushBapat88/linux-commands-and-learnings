@@ -1,0 +1,108 @@
+LINUX DAY 19 NOTES
+
+1. What I learned today:
+
+- Linux keeps a history of commands entered in the terminal.
+- This allows users to quickly rerun or search for previous commands.
+- Command history improves productivity by avoiding retyping long commands.
+
+2. Viewing Command History:
+
+Command:
+history
+
+Purpose:
+Displays a numbered list of previously executed commands.
+
+Example output:
+1  ls
+2  cd Documents
+3  nano notes.txt
+4  ps aux
+5  grep python notes.txt
+
+Each command is assigned a history number.
+
+3. Running a Command from History:
+
+Command:
+!number
+
+Example:
+!5
+
+Meaning:
+Runs the command stored at history position 5.
+
+Example executed:
+grep python notes.txt
+
+4. Running the Previous Command:
+
+Command:
+!!
+
+Meaning:
+Executes the last command again.
+
+Example use case:
+If a command fails due to missing permissions:
+
+apt update
+
+You can run it again with root privileges using:
+
+sudo !!
+
+Which expands to:
+sudo apt update
+
+5. Running the Last Command Starting with a Word:
+
+Command:
+!command
+
+Example:
+!ls
+
+Meaning:
+Runs the most recent command that starts with "ls".
+
+Example history:
+ls
+cd Documents
+ls -la
+nano file.txt
+
+Running:
+!ls
+
+Executes:
+ls -la
+
+6. Searching Command History:
+
+Shortcut:
+Ctrl + R
+
+Purpose:
+Searches through previous commands interactively.
+
+Example:
+(reverse-i-search)`grep': grep python notes.txt
+
+Press Enter to run the command.
+
+7. Useful Terminal Shortcuts:
+
+↑ Arrow Key → previous command
+↓ Arrow Key → next command
+Ctrl + R → search command history
+Ctrl + C → stop a running command
+Ctrl + L → clear terminal screen
+Ctrl + A → move cursor to beginning of line
+Ctrl + E → move cursor to end of line
+
+8. Key takeaway:
+
+The command history system allows Linux users to reuse previous commands efficiently, making terminal work faster and more productive.

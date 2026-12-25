@@ -1,0 +1,37 @@
+LINUX DAY 2 NOTES
+-----------------
+
+1. What I learned today:
+- File permissions control access
+- r = read, w = write, x = execute
+- Processes are running programs
+
+2. Commands I practiced:
+ls -l
+chmod
+ps
+top
+kill
+uptime
+free -h
+df -h
+
+3. Concepts I understood:
+- File can exist but not run if execute permission is missing
+- Every process has a PID
+- Killing wrong process can crash system
+
+4. Things that confused me:
+- Understanding owner vs group (need more practice)
+
+5. One real-world takeaway:
+- Permission issues are the most common Linux errors
+
+
+--------
+also snap is a package , that is like every tools u need or any dependencies u need for working are all there in snap and it is pre installed for most of the OS (Ubuntu, Fedora, Arch, etc.) 
+it maages to keep system with updated version and if the update fails it automatically adjust to comaptible version 
+killing a processusing -- ps aux | grep sleep -- kill "PID"
+also to look at process state like --ps , ps aux(full view),top
+also sudo ls /root -- to see deep inside only accessible by higher power 
+also to run nano file commands like example -- ls -l hello.sh , ./hello.sh(to print what i have written in nano files for ex: "hello world")

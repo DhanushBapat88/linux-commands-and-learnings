@@ -1,0 +1,103 @@
+LINUX DAY 16 NOTES
+
+1. What I learned today:
+
+- Linux provides commands to search for files, directories, and program locations.
+- The most commonly used tools are "find", "which", and "whereis".
+- These commands help locate files quickly in large systems.
+
+2. Searching Files and Directories (find):
+
+The "find" command is used to search for files and directories based on conditions.
+
+Basic syntax:
+find <directory> <condition>
+
+Example:
+find . -name notes.txt
+
+Explanation:
+"." → search from the current directory
+"-name" → search by file name
+"notes.txt" → file to locate
+
+3. Case-Insensitive Search:
+
+Command:
+find . -iname notes.txt
+
+Difference:
+
+- "-name" → case-sensitive search
+- "-iname" → case-insensitive search
+
+Example matches:
+notes.txt
+Notes.txt
+NOTES.txt
+
+4. Searching by File Type:
+
+Find only files:
+find . -type f
+
+Find only directories:
+find . -type d
+
+Example:
+find . -type f -name "*.txt"
+
+This searches for all ".txt" files in the current directory and subdirectories.
+
+5. Searching for Specific File Patterns:
+
+Example:
+find . -name "*.py"
+
+Meaning:
+
+- searches for all Python files
+- "*" acts as a wildcard (any characters before ".py")
+
+6. Finding Command Location (which):
+
+Command:
+which python3
+
+Purpose:
+
+- shows the path of the executable used when a command is run.
+
+Example output:
+/usr/bin/python3
+
+Meaning:
+
+- Python executable is located in "/usr/bin".
+
+7. Finding Program Files (whereis):
+
+Command:
+whereis python3
+
+Purpose:
+
+- shows locations of program binaries, libraries, and manual pages.
+
+Example output:
+python3: /usr/bin/python3 /usr/lib/python3 /usr/share/man/man1/python3.1.gz
+
+8. Key Differences:
+
+find → searches files/directories in the filesystem
+which → finds the executable used by the shell
+whereis → shows binary, source, and manual locations
+
+9. Important Observations:
+
+- "find ." searches inside the current directory.
+- Searching the whole system (e.g., "find /") can be slow.
+- Wildcards ("*") help match file patterns.
+
+10. Key takeaway:
+    The "find", "which", and "whereis" commands help locate files, directories, and executables efficiently in Linux systems.

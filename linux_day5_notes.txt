@@ -1,0 +1,50 @@
+This is the most interesting part of your experiment! In Linux, there are actually two separate "streams" of output:
+Standard Output (STDOUT): Normal messages. Its "ID number" is 1.
+Standard Error (STDERR): Error messages. Its "ID number" is 2.
+The "2>" logic: By typing 2>, you told Linux: "If this command fails, don't show the error on the screen. Instead, catch the 'Error Stream' (Stream 2) and send it to error.txt."
+Why is this useful? When running big scripts, developers often send errors to an error.log file so they can check them later without cluttering the screen.
+
+this above one is about that argumetn taking and appending and shifting errors into separate log 
+
+
+
+
+
+LINUX DAY 5 NOTES
+-----------------
+
+1. What I learned today:
+- Linux commands can take arguments (inputs) from the command line
+- Scripts access arguments using $1, $2, etc.
+- Every command returns an exit status
+- Output and errors are separate streams in Linux
+- Pipes connect the output of one command to another
+
+2. Commands I practiced:
+nano args.sh
+chmod +x args.sh
+./args.sh one two
+echo $?
+ls
+ls not_a_file
+echo "Hello Linux" > out.txt
+echo "Second line" >> out.txt
+ls not_a_file 2> error.txt
+ls -l | less
+ps aux
+ps aux | less
+
+3. Concepts I understood:
+- $0 is the script name, $1 and $2 are arguments
+- Exit status 0 means success, non-zero means failure
+- stdout (1) is normal output, stderr (2) is error output
+- > overwrites a file, >> appends to a file
+- | (pipe) passes output of one command as input to another
+- less is used to safely view large outputs
+
+4. Things that confused me:
+- Difference between ps aux and ps aux | less (same data, different viewing)
+
+5. One real-world takeaway:
+- Linux tools are small and powerful when combined using pipes
+- Servers rely heavily on redirection and exit codes instead of GUIs

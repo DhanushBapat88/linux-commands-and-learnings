@@ -1,0 +1,110 @@
+LINUX DAY 17 NOTES
+
+1. What I learned today:
+
+- Linux uses environment variables to store system information.
+- One of the most important variables is "$PATH".
+- "$PATH" tells the system where to look for executable commands.
+
+2. Environment Variables:
+
+Environment variables store values used by the shell and programs.
+
+Examples of common environment variables:
+HOME  → user home directory
+USER  → current username
+PATH  → directories where commands are searched
+SHELL → current shell being used
+
+View all environment variables:
+env
+
+or
+
+printenv
+
+3. Viewing a Specific Variable:
+
+To display the value of a variable:
+
+echo $HOME
+
+Example output:
+/home/dhanush
+
+Meaning:
+This variable stores the user's home directory.
+
+4. Understanding "$PATH":
+
+Command:
+echo $PATH
+
+Example output:
+/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+
+Meaning:
+When you type a command in the terminal, Linux searches these directories in order to find the executable.
+
+5. How Command Execution Works:
+
+Example:
+python3
+
+Linux searches each directory listed in "$PATH" until it finds the executable file.
+
+Example location:
+/usr/bin/python3
+
+This is why commands work without specifying their full path.
+
+6. Running Scripts from Current Directory:
+
+Example script:
+server-stats
+
+Normally scripts run like this:
+
+./server-stats
+
+Explanation:
+"./" tells Linux to run the file from the current directory.
+
+The current directory is not included in "$PATH" by default for security reasons.
+
+7. Making a Script Work Like a Command:
+
+A script can run without "./" if it is placed in a directory included in "$PATH".
+
+Example:
+sudo mv server-stats /usr/local/bin/
+
+Now the script can run like a normal command:
+
+server-stats
+
+Because "/usr/local/bin" is included in "$PATH".
+
+8. Making Scripts Executable:
+
+Before running a script, it must have execute permission.
+
+Command:
+chmod +x server-stats
+
+9. Important Observations:
+
+- "$PATH" determines where Linux searches for commands.
+- If a script is not inside a directory listed in "$PATH", Linux cannot find it.
+- The "which" command shows the location of an executable.
+
+Example:
+which python3
+
+Example output:
+/usr/bin/python3
+
+10. Key takeaway:
+
+Linux executes commands by searching directories listed in "$PATH".
+Custom scripts can be turned into commands by placing them inside a directory included in "$PATH".

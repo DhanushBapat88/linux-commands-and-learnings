@@ -1,0 +1,37 @@
+LINUX DAY 6 NOTES
+-----------------
+
+1. What I learned today:
+- Linux has different tools for searching text and searching files
+- grep is used to search inside file contents
+- find is used to search files and directories by name or type
+- locate is a fast search tool based on a pre-built database
+- Pipes (|) allow combining commands for powerful filtering
+
+2. Commands I practiced:
+nano sample.txt
+grep Linux sample.txt
+grep -i linux sample.txt
+grep -n Linux sample.txt
+ps aux
+ps aux | grep bash
+find . -name "sample.txt"
+find . -iname "sample.txt"
+find . -type d -name "linux*"
+locate sample.txt
+sudo updatedb
+
+3. Concepts I understood:
+- grep searches text inside files, not file names
+- ps aux shows all running processes
+- ps aux | grep bash filters only bash-related processes
+- find searches the filesystem in real time (always accurate but slower)
+- locate searches an indexed database (very fast but may be outdated)
+- Linux commands work only in the current directory unless given a path
+
+4. Things that confused me:
+- Understanding why grep fails when the file is not in the current directory
+
+5. One real-world takeaway:
+- Linux does not guess file locations; paths must be explicit
+- Admins rely heavily on grep + pipes to debug logs and processes

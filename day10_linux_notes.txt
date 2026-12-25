@@ -1,0 +1,44 @@
+LINUX DAY 10 NOTES
+------------------
+
+1. What I learned today:
+- Linux uses users and groups to control access to the system
+- Users are individual accounts; groups are collections of users
+- Linux internally identifies users and groups using numeric IDs (UID, GID)
+- The root user (UID 0) has unrestricted system access
+- sudo allows controlled, temporary root access for specific commands
+
+2. Commands I practiced:
+whoami
+id
+groups
+sudo ls /root
+sudo -l
+sudo su
+exit
+ls -l testfile
+
+3. Concepts I understood:
+- UID (User ID) uniquely identifies a user in the system
+- GID (Group ID) uniquely identifies a group
+- Every user has a primary group (usually the same name as the user)
+- Users can belong to multiple secondary groups
+- File ownership consists of owner (user) and group
+- ls -l displays permissions, owner, group, size, and last modified time
+
+4. Root vs sudo:
+- Root is the superuser with full, unrestricted privileges
+- Logging in as root is dangerous due to risk of mistakes or attacks
+- sudo runs a single command with root privileges
+- sudo access is logged and limited to authorized users
+- sudo privileges expire automatically after the command finishes
+
+5. Common errors and meanings:
+- "user is not in the sudoers file" → user lacks sudo permission
+- "permission denied" → insufficient rights for the requested action
+- "connection refused" (SSH context) → SSH service not running or blocked
+
+6. One real-world takeaway:
+- Linux security is based on least privilege
+- Groups simplify permission management
+- sudo is preferred over permanent root access for safety and accountability

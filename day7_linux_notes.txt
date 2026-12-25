@@ -1,0 +1,39 @@
+LINUX DAY 7 NOTES
+-----------------
+
+1. What I learned today:
+- Archiving means bundling multiple files/directories into one file
+- Compression is different from archiving; it reduces file size
+- tar is the standard Linux tool for archiving
+- gzip is commonly used with tar for compression
+- zip/unzip are cross-platform archive tools
+- Linux tools preserve file structure and permissions during archiving
+
+2. Commands I practiced:
+mkdir tar-test
+cd tar-test
+touch a.txt b.txt c.txt
+tar -cvf tar-test.tar tar-test/
+tar -tvf tar-test.tar
+tar -xvf tar-test.tar
+tar -czvf tar-test.tar.gz tar-test/
+tar -xzvf tar-test.tar.gz
+zip -r test.zip tar-test/
+unzip test.zip
+unzip -l test.zip
+unzip test.zip -d unzip-test
+
+3. Concepts I understood:
+- Archive ≠ compression
+- .tar files are archives only (no compression)
+- .tar.gz files are archived + compressed
+- zip is useful when sharing files with Windows users
+- Linux does not overwrite files silently during extraction
+- tar preserves metadata like permissions, ownership, and timestamps
+
+4. Things that confused me:
+- Difference between extracting files normally and viewing files inside an archive without extracting
+
+5. One real-world takeaway:
+- Archiving allows safe, reliable transfer of multiple files as one unit
+- Inspecting archives before extracting avoids accidental overwrites

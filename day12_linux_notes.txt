@@ -1,0 +1,99 @@
+LINUX DAY 12 NOTES
+
+1. What I learned today:
+
+- Linux does not create files with full permissions by default.
+- Default permissions are controlled by the "umask" value.
+- "umask" removes permissions from the default permission set.
+- Files and directories start with different base permissions.
+
+2. Default Permission Logic:
+   Linux begins with base permissions:
+
+Files → 666 (rw-rw-rw-)
+Directories → 777 (rwxrwxrwx)
+
+Then the umask subtracts permissions.
+
+Example with "umask 022":
+
+Files:
+666 - 022 = 644
+Result: rw-r--r--
+
+Directories:
+777 - 022 = 755
+Result: rwxr-xr-x
+
+3. Checking Current Umask:
+   Command:
+   umask
+
+Example output:
+0002
+
+Meaning:
+Permissions removed for others write access.
+
+4. Example with "umask 0002":
+
+Files:
+666 - 002 = 664
+Result: rw-rw-r--
+
+Directories:
+777 - 002 = 775
+Result: rwxrwxr-x
+
+This allows group collaboration.
+
+5. Changing Umask Temporarily:
+   Example commands:
+
+umask 000
+touch open.txt
+ls -l open.txt
+
+Result:
+rw-rw-rw-
+
+Another example:
+
+umask 077
+touch private.txt
+ls -l private.txt
+
+Result:
+rw-------
+
+6. Permission Digit System:
+
+r = 4
+w = 2
+x = 1
+
+Common combinations:
+
+7 = rwx
+6 = rw-
+5 = r-x
+4 = r--
+3 = -wx
+2 = -w-
+1 = --x
+0 = ---
+
+7. Important Observations:
+
+- Files start with 666 because execute permission is not given by default.
+- Directories start with 777 because they need execute permission to access contents.
+- "umask" subtracts permissions, it never adds them.
+
+8. Real-world usage:
+   System administrators use umask to control default security.
+
+Common values:
+
+022 → standard personal systems
+002 → collaborative environments
+077 → private / secure environments

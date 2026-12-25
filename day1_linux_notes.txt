@@ -1,0 +1,66 @@
+today i learnt about pwd , ls , ls-la ,cd ,cd ..,cd~
+and to create directory usinf mkdir and switch dir using cd and touch command updates timeline of the files if exists else creates one and edits 
+about touch 
+. Creating Files (Single or Bulk)
+Create one file: touch file.txt.
+Create multiple files: touch file1 file2 file3.
+Bulk creation: Use curly braces to create hundreds of files at once, like touch {1..100}.txt. 
+
+also 
+2. Updating Timestamps
+Every file has three main timestamps. touch can update them to the current time: 
+Access Time (atime): Use touch -a to update only when the file was last "read".
+Modification Time (mtime): Use touch -m to update only when the content was last "changed".
+Don't Create: Use touch -c to update timestamps only if the file already exists, preventing you from accidentally creating new empty file
+  
+
+
+and then cp - for copying one file from directories to directories
+mv for moving file from dir to dir 
+also mv (old name) (new name ) to change the file name 
+rm (file name) --  to remov the file name 
+----
+nano(file name).txt to create a content based file as iam writing all this about 
+cat--quick view
+less --scroll large 
+---
+-rw-r--r--
+this is about who can access the files 
+
+
+---------
+also highlights
+
+LINUX DAY 1 NOTES
+-----------------
+
+1. What I learned today:
+- Linux filesystem is tree-based
+- / is the root directory
+- Home directory is /home/username
+- Difference between absolute and relative paths
+
+2. Commands I practiced:
+pwd
+ls
+ls -la
+cd
+mkdir
+touch
+cp
+mv
+rm
+nano
+cat
+less
+
+3. Concepts I understood:
+- Everything in Linux is a file
+- Terminal is faster and safer than GUI for servers
+- less is used for large files/logs
+
+4. Things that confused me:
+- Difference between absolute and relative path (slightly confusing)
+
+5. One real-world takeaway:
+- Servers don’t have GUI, admins use terminal only

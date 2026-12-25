@@ -1,0 +1,96 @@
+LINUX DAY 15 NOTES
+
+1. What I learned today:
+
+- Linux allows redirecting command output and input using special symbols.
+- Redirection helps save results of commands into files instead of displaying them in the terminal.
+- It is commonly used with other commands like "grep", "ps", and "echo".
+
+2. Output Redirection (">"):
+
+Normally, command output appears in the terminal.
+
+Example:
+echo "Hello Linux"
+
+Output:
+Hello Linux
+
+Using redirection:
+echo "Hello Linux" > file.txt
+
+Meaning:
+
+- ">" redirects output to a file.
+- If the file does not exist, it is created.
+- If the file already exists, its content is overwritten.
+
+3. Append Output (">>"):
+
+To add new content without deleting existing data:
+
+echo "Another line" >> file.txt
+
+Meaning:
+
+- ">>" appends the output to the end of the file.
+- Existing content remains unchanged.
+
+Example result:
+Hello Linux
+Another line
+
+4. Input Redirection ("<"):
+
+This allows a command to take input from a file instead of the keyboard.
+
+Example:
+cat < file.txt
+
+Meaning:
+
+- The content of "file.txt" is provided as input to the command.
+
+5. Saving Command Output to a File:
+
+Example:
+ps aux > processes.txt
+
+Meaning:
+
+- Lists all running processes.
+- Saves the output into "processes.txt".
+
+6. Combining Redirection with Searching:
+
+Example:
+grep Linux notes.txt > result.txt
+
+Explanation:
+
+- "grep Linux notes.txt" searches for lines containing "Linux".
+- ">" saves those matching lines into "result.txt".
+
+7. Pipes with Redirection:
+
+Example:
+cat notes.txt | grep Linux
+
+Explanation:
+
+- "cat notes.txt" displays file contents.
+- "|" sends output to the next command.
+- "grep Linux" filters lines containing "Linux".
+
+8. Important Difference:
+
+Symbol meanings:
+
+«→ redirect output (overwrite file)
+
+«→ append output (add to file)
+<  → take input from a file
+|  → send output of one command to another command»»
+
+9. Key takeaway:
+   Redirection allows Linux users to capture command output, store results, and combine commands into powerful workflows.

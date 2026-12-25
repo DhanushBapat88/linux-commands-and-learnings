@@ -1,0 +1,97 @@
+LINUX DAY 20 NOTES
+
+1. What I learned today:
+
+- Linux commands can be combined together to perform more complex tasks.
+- Pipes ("|") allow the output of one command to become the input of another command.
+- Redirection (">", ">>") allows command results to be stored in files.
+
+2. Command Chaining with Pipes:
+
+Symbol:
+|
+
+Purpose:
+Send the output of one command to another command.
+
+Example:
+ps aux | grep python
+
+Explanation:
+ps aux → lists all running processes
+| → passes output to the next command
+grep python → filters processes containing the word "python"
+
+3. Saving Filtered Output:
+
+Example:
+ps aux | grep python > python_processes.txt
+
+Meaning:
+
+- Show running processes
+- Filter processes containing "python"
+- Save the result to a file named "python_processes.txt"
+
+4. Counting Results:
+
+Command:
+wc -l
+
+Purpose:
+Counts the number of lines.
+
+Example:
+ps aux | grep python | wc -l
+
+Meaning:
+Counts how many processes contain the word "python".
+
+5. Combining File Search with Counting:
+
+Example:
+find . -name "*.txt" | wc -l
+
+Explanation:
+find . -name "*.txt" → find all ".txt" files
+wc -l → count how many were found
+
+6. Searching Logs:
+
+Example:
+grep error logfile.log
+
+Meaning:
+Displays lines containing the word "error".
+
+Count errors:
+grep error logfile.log | wc -l
+
+Save errors:
+grep error logfile.log > errors.txt
+
+7. Using History with Pipes:
+
+Example:
+history | grep git
+
+Explanation:
+history → show command history
+grep git → filter commands related to git
+
+8. Linux Command Philosophy:
+
+Linux tools are designed to:
+
+- perform one task well
+- be combined with other tools
+
+Examples:
+grep → search text
+find → locate files
+wc → count words or lines
+ps → show running processes
+
+9. Key takeaway:
+
+By combining commands with pipes and redirection, Linux users can build powerful command pipelines to analyze data, monitor systems, and automate tasks.

@@ -1,0 +1,83 @@
+LINUX DAY 18 NOTES
+
+1. What I learned today:
+
+- Linux allows creating shortcuts for commands using aliases.
+- Aliases help reduce typing and make frequently used commands faster to run.
+- Aliases work only in the current terminal session unless saved permanently.
+
+2. What is an Alias:
+
+An alias is a shortcut name assigned to a longer command.
+
+Example:
+alias ll="ls -la"
+
+Meaning:
+Typing "ll" will execute the command "ls -la".
+
+3. Creating an Alias:
+
+Syntax:
+alias name="command"
+
+Example:
+alias ll="ls -la"
+
+Now running:
+
+ll
+
+will list all files with detailed information.
+
+4. Viewing Existing Aliases:
+
+Command:
+alias
+
+Purpose:
+Displays all aliases currently defined in the shell.
+
+Example output:
+alias ll='ls -alF'
+alias la='ls -A'
+alias l='ls -CF'
+
+5. Removing an Alias:
+
+Command:
+unalias alias_name
+
+Example:
+unalias ll
+
+Meaning:
+The shortcut "ll" will no longer exist in the current session.
+
+6. Example Useful Aliases:
+
+List files clearly:
+alias ll="ls -lah"
+
+Search running processes:
+alias psg="ps aux | grep"
+
+Usage:
+psg python
+
+This expands to:
+ps aux | grep python
+
+7. Temporary Nature of Aliases:
+
+Aliases created in the terminal exist only for that session.
+
+If the terminal is closed, the alias disappears.
+
+To make aliases permanent, they must be added to the shell configuration file:
+
+~/.bashrc
+
+8. Key takeaway:
+
+Aliases allow users to customize the command line by creating short, easy-to-remember shortcuts for frequently used commands.

@@ -1,0 +1,43 @@
+LINUX DAY 3 NOTES
+-----------------
+
+1. What I learned today:
+- Linux permissions are evaluated as: user → group → others
+- Numeric permissions are just sums of r(4), w(2), x(1)
+- Directories need execute (x) permission to be entered
+- Files and directories use permissions differently
+
+2. Commands I practiced:
+ls -l
+ls -ld
+chmod 644
+chmod 755
+chmod u+x
+chmod g-w
+chmod o-r
+whoami
+id
+rm
+rm -i
+
+3. Concepts I understood:
+- 644 allows reading/writing but not execution
+- 755 allows execution, which is why scripts use it
+- Execute permission on directories controls access, not execution
+- rm deletes permanently, no recycle bin
+
+4. Things that confused me:
+- Why directories behave differently than files with permissions
+
+5. One real-world takeaway:
+- Most “Permission denied” errors are logical, not bugs
+
+--------------------
+rough note
+also the file permission numbers like 755 or 677 or 566 respectively means user,group,others, 
+so to read-4
+write-2
+execute-1 
+all 777 means everybody has every permision listed above 
+checks first number, does it match with all the permission no means no , yes means yes 
+ 

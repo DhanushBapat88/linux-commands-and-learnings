@@ -1,0 +1,92 @@
+LINUX DAY 11 NOTES
+
+1. What I learned today:
+
+- Linux controls file access using permissions.
+- Permissions determine who can read, modify, or execute a file.
+- Permissions are divided into three categories: owner, group, and others.
+- The commands "chmod" and "chown" are used to modify permissions and ownership.
+
+2. File Permission Structure:
+   Example output from "ls -l":
+
+-rw-r--r-- 1 dhanush dhanush 0 Sep 22 21:10 demo.txt
+
+Breakdown:
+
+- First character: file type ("-" = file, "d" = directory)
+- Next three: owner permissions
+- Next three: group permissions
+- Last three: others permissions
+
+Permission meanings:
+r → read (value 4)
+w → write (value 2)
+x → execute (value 1)
+
+3. Permission Categories:
+   Owner (u) → user who owns the file
+   Group (g) → group associated with the file
+   Others (o) → all other users on the system
+
+4. Changing Permissions with chmod (symbolic mode):
+   Examples:
+   chmod u+x demo.txt     → add execute permission to owner
+   chmod u-w demo.txt     → remove write permission from owner
+   chmod g+r demo.txt     → add read permission to group
+
+Symbols:
+u = user (owner)
+g = group
+o = others
+a = all
+
+Operators:
+
++ add permission
+
+- remove permission
+  = set exact permission
+
+5. Numeric (Octal) Permissions:
+   Permissions can also be set using numbers.
+
+Values:
+read = 4
+write = 2
+execute = 1
+
+Examples:
+chmod 644 file
+
+Meaning:
+6 = 4 + 2 → rw- (owner)
+4 = r-- (group)
+4 = r-- (others)
+
+Common examples:
+755 → rwxr-xr-x
+644 → rw-r--r--
+600 → rw-------
+777 → rwxrwxrwx (dangerous, everyone gets full access)
+
+6. Changing Ownership with chown:
+   Command used to change file owner or group.
+
+Examples:
+sudo chown dhanush file.txt        → change owner
+sudo chown :sudo file.txt          → change group
+sudo chown dhanush:sudo file.txt   → change owner and group
+
+7. Difference Between chmod and chown:
+   chmod → changes permissions
+   chown → changes file ownership
+
+8. Important Observations:
+
+- A script must have execute permission to run.
+- Permissions protect files from unauthorized modification.
+- Avoid using 777 because it gives full access to everyone.
+
+9. Key takeaway:
+   Linux security relies on controlling access through users, groups, and file permissions.

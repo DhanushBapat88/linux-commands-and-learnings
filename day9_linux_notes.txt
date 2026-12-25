@@ -1,0 +1,37 @@
+LINUX DAY 9 NOTES
+-----------------
+
+1. What I learned today:
+- SSH is used to securely log into another machine and run commands remotely
+- SCP and rsync transfer files using SSH
+- File transfer requires a reachable machine with an SSH server running
+- localhost is used to simulate a remote machine when only one VM is available
+- Errors like “connection refused” and “name resolution failed” indicate different problems
+
+2. Commands I practiced:
+ssh localhost
+exit
+scp test.txt localhost:/home/username/
+scp localhost:/home/username/test.txt .
+rsync -av test.txt localhost:/home/username/
+rsync -av folder/ localhost:/home/username/folder/
+ip a
+ping <ip-address>
+
+3. Concepts I understood:
+- SSH (Secure Shell) provides encrypted remote terminal access
+- SCP is a secure version of cp that copies files over SSH
+- rsync synchronizes files and transfers only changes
+- rsync is faster on repeated runs because unchanged data is skipped
+- SCP always copies the full file, even if only small changes were made
+- SSH must work before SCP or rsync can work
+
+4. Important error meanings:
+- "Temporary failure in name resolution" → DNS failure or invalid hostname
+- "Connection refused" → target machine exists but SSH server is not running or port 22 is blocked
+- SSH to localhost works because SSH server runs on the same machine
+
+5. One real-world takeaway:
+- Real servers are accessed using SSH with a valid IP or hostname
+- rsync is preferred for backups and deployments due to efficiency
+- With only one VM, localhost is used to practice real remote-transfer logic

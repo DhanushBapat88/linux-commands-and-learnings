@@ -1,0 +1,113 @@
+LINUX DAY 14 NOTES
+
+1. What I learned today:
+
+- Linux provides several commands to view and search text inside files.
+- These tools are essential for reading logs, configuration files, and program output.
+- Text-processing commands are often combined using pipes.
+
+2. Viewing File Content:
+
+cat
+Command:
+cat filename
+
+Purpose:
+
+- Displays the entire content of a file in the terminal.
+- Best used for small files.
+
+Example:
+cat notes.txt
+
+3. Reading Large Files:
+
+less
+Command:
+less filename
+
+Purpose:
+
+- Allows scrolling through large files safely.
+- Used commonly for logs and configuration files.
+
+Common keys inside less:
+Arrow keys → scroll
+/word → search text
+q → quit
+
+4. Viewing Beginning of Files:
+
+head
+Command:
+head filename
+
+Purpose:
+
+- Shows the first 10 lines of a file.
+
+Example:
+head notes.txt
+
+Specify number of lines:
+head -n 3 notes.txt
+
+5. Viewing End of Files:
+
+tail
+Command:
+tail filename
+
+Purpose:
+
+- Shows the last 10 lines of a file.
+
+Example:
+tail notes.txt
+
+Specify number of lines:
+tail -n 5 notes.txt
+
+Important option:
+tail -f logfile.log
+
+Meaning:
+
+- Continuously shows new lines added to the file.
+- Used for monitoring live logs.
+
+6. Searching Inside Files:
+
+grep
+Command:
+grep keyword filename
+
+Purpose:
+
+- Searches for lines containing a specific word or pattern.
+
+Example:
+grep Linux notes.txt
+
+Case-insensitive search:
+grep -i linux notes.txt
+
+7. Pipes:
+
+Symbol:
+|
+
+Meaning:
+
+- Sends the output of one command as input to another command.
+
+Example:
+cat notes.txt | grep Linux
+
+Explanation:
+cat notes.txt → prints file contents
+| → passes output to next command
+grep Linux → filters lines containing "Linux"
+
+8. Key takeaway:
+   Linux text-processing tools allow users to inspect, filter, and analyze file content directly from the terminal, making command-line workflows powerful and efficient.

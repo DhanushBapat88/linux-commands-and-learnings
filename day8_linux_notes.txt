@@ -1,0 +1,33 @@
+LINUX DAY 8 NOTES
+-----------------
+
+1. What I learned today:
+- Linux networking commands help check connectivity and fetch data from servers
+- Every machine on a network is identified by an IP address
+- Domain names are human-readable names that map to IP addresses using DNS
+- Linux tools work in the current directory unless specified otherwise
+
+2. Commands I practiced:
+ip a
+ping google.com
+ping 8.8.8.8
+wget https://example.com
+curl https://example.com
+curl https://example.com -o page.html
+pwd
+ls
+
+3. Concepts I understood:
+- ip a shows all network interfaces and their assigned IP addresses
+- ping checks reachability and network latency, not data transfer speed
+- If ping works with IP but not domain, the issue is DNS-related
+- wget downloads files from remote servers and saves them locally
+- curl fetches data and prints to terminal by default (commonly used for APIs)
+- Downloaded files are saved in the directory where the command is run
+
+4. Things that confused me:
+- Understanding that wget does not automatically save files to the home directory
+
+5. One real-world takeaway:
+- Networking problems should be debugged step-by-step (IP → DNS → server)
+- Servers often fetch files and APIs without browsers using curl and wget

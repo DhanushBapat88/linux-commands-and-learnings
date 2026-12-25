@@ -1,0 +1,124 @@
+LINUX DAY 13 NOTES
+
+1. What I learned today:
+
+- In Linux, every running program is called a process.
+- Each process has a unique PID (Process ID).
+- Linux provides commands to view, monitor, and control running processes.
+
+2. What is a Process:
+   A process is an instance of a program that is currently running.
+
+Examples:
+
+- Web browser
+- Terminal
+- Text editor
+- System services
+
+Each process runs under a user account (owner).
+
+3. Process ID (PID):
+
+- Every process is assigned a unique number called a PID.
+- PID helps the system track and control processes.
+
+Command example:
+echo $$
+
+This prints the PID of the current shell.
+
+4. Viewing Processes:
+
+Basic command:
+ps
+
+Shows processes running in the current terminal session.
+
+Full system process list:
+ps aux
+
+Important columns in "ps aux":
+
+USER → process owner
+PID → process ID
+%CPU → CPU usage
+%MEM → memory usage
+COMMAND → program being executed
+
+5. Real-time Monitoring:
+
+Command:
+top
+
+"top" shows live system activity including:
+
+- CPU usage
+- memory usage
+- running processes
+
+Process states shown in "top":
+Running (R) → actively using CPU
+Sleeping (S) → waiting for an event or resource
+Stopped (T) → paused by user
+Zombie (Z) → finished but not cleaned up by parent process
+
+Exit "top" by pressing:
+q
+
+6. Background Processes:
+
+Normally a command runs in the foreground and blocks the terminal.
+
+Example:
+sleep 60
+
+The terminal waits for 60 seconds.
+
+To run in background:
+sleep 60 &
+
+The process continues running while the terminal remains usable.
+
+View background jobs:
+jobs
+
+7. Killing Processes:
+
+If a process becomes unresponsive, it can be terminated.
+
+Example:
+kill PID
+
+Replace PID with the process ID.
+
+Force terminate (use carefully):
+kill -9 PID
+
+8. Searching Processes:
+
+Instead of reading the entire process list, filtering can be used.
+
+Example:
+ps aux | grep firefox
+
+Explanation:
+ps aux → list all processes
+| → pipe (send output to next command)
+grep firefox → filter results containing "firefox"
+
+9. Pipe Operator:
+
+Symbol:
+|
+
+Meaning:
+Send the output of one command as input to another command.
+
+Example:
+ps aux | grep python
+
+Shows only processes related to Python.
+
+10. Key takeaway:
+    Linux gives powerful control over running programs through process monitoring and management tools such as "ps", "top", "jobs", and "kill".

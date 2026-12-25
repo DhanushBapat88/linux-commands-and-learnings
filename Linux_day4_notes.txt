@@ -1,0 +1,60 @@
+what is path 
+-- path actually searches for particular directry as it is stored , by checking from home one by one and if got prints
+also the inbuilt commands like ls,cd can be faked also , because even though they are inbuild the path checks them as normal and execute the code inside then which helps us list the files 
+u can shadow anything by creating same named directore in bin or anywhere and by adding it into starting part of the path and make it run , (this is security breach)
+so to run that particular need to use command becasue its usefull to avoid the shadwoing and it prioratize the inbuilt command present in the system.
+
+
+also learnt about that ./hello.sh how works and just hello.sh how works.
+
+$PATH --  this thing just shows the path where the particular file or anything exist , this does not print or execute anything 
+
+-hello.sh is in a directory listed in $PATH
+-The file has execute permission (chmod +x hello.sh)
+-The file has a valid interpreter line (#!/bin/bash)
+
+
+
+
+
+LINUX DAY 4 NOTES
+-----------------
+
+1. What I learned today:
+- Linux does not search the entire system to find commands
+- It searches only directories listed in the $PATH variable
+- The current directory (.) is NOT searched by default
+- ./command tells Linux the exact location of the file
+- Files in PATH directories can be run like commands
+
+2. Commands I practiced:
+which ls
+which nano
+which hello.sh
+echo $PATH
+pwd
+ls
+./hello.sh
+hello.sh
+mkdir ~/bin
+cp hello.sh ~/bin
+export PATH=$PATH:$HOME/bin
+env
+printenv
+echo $HOME
+echo $USER
+echo $SHELL
+
+3. Concepts I understood:
+- PATH is a colon-separated list of directories
+- Linux uses PATH only to FIND commands, not to run file content
+- ./ bypasses PATH and uses an explicit path
+- Putting a script in ~/bin lets it run like system commands
+- Environment variables control shell and program behavior
+
+4. Things that confused me:
+- Difference between PATH (search list) and actual file execution
+
+5. One real-world takeaway:
+- Linux avoids searching the current directory for security reasons
+- bin directories exist to store trusted executables
